@@ -1,6 +1,36 @@
 # HILO — Hotel Bravas · rol `bravas`
 
-> **Nota sobre el nombre del producto:** "Bravas" es el nombre INTERNO de trabajo. El nombre comercial definitivo está PENDIENTE — Daniel lo decide antes de arrancar código. Cuando lo decida, actualizar esto, el BRIEF y las notas correspondientes.
+> **Nombre del producto:** **BRAVAS** — nombre comercial definitivo confirmado por Daniel 2026-11-11 (AHORA.md 11:33). Namespace de paquetes: `@octo/bravas-*`. Scope F1 = Core + Pack Resort. Primer hotel target = Argentina.
+
+---
+
+## 🔄 SESIÓN 2026-11-30 — Handoff M15 → M2 (misma casa, otra PC)
+
+### Qué pasó
+
+Daniel migró la PC. El supervisor viejo (Mac M15) armó un brief exhaustivo de 46 KB (`~/casa/bandejas/supervisor/brief-bravas-para-m2.md`) con toda la identidad del proyecto: historial de sesiones, URLs vivas, bugs abiertos, TODOs priorizados, inventario multimedia, decisiones recientes. Al abrir M2:
+
+- **Estado del repo coincide exactamente con el brief:** mismos commits (último `8c00732` 2026-11-15), misma bandeja (9 activos + 4 cerrados), mismo git status (HILO + INFORME.html modificados, `app/` y `CLAUDE.md` untracked).
+- **No hubo trabajo nuevo en M2** antes del handoff. Esta sesión es la primera de M2.
+- **CLAUDE.md local del proyecto** ya existía (untracked) y refleja la doctrina actualizada al 2026-11-29 (Default ejecutar autónomo + frenos nombrados). Consolidado: mantengo CLAUDE.md como está + actualizo HILO disclaimer + agrego esta entrada.
+
+### Reglas globales nuevas que M2 incorpora (no estaban en brief con esta claridad)
+
+- **Default = ejecutar autónomo** (AHORA.md 2026-11-29, reiterado 3x por Daniel): push/merge/deploy prod se hacen sin pedir OK si CI verde + tests ok. **Frenos** solo para subset nombrado: force push main, DROP/TRUNCATE/ALTER destructivo, pagos reales, mails/WhatsApp masivos, App Store/Play Store, borrar repos/dominios/buckets, transferir propiedad.
+- **Vercel identity cross-casas:** usar token `~/.config/casa/vercel.env` (team Octo `octosolucionesdigitales-9549`). NO `vercel deploy` sin token — la cuenta personal rechaza por invite `confirmed: false`.
+- **Supabase auth-500 ajeno:** bug conocido en Sugar + Sensei (trigger roto schema auth). No aplica a bravas todavía porque no hay Supabase arrancado, pero si aparece aquí, mirar `migration 00030 Sugar` como referencia (SECURITY DEFINER + SET search_path).
+
+### Estado al cierre del handoff
+
+- Estado tmux `trabajando`. Listo para seguir el flujo pre-migración.
+- Bandeja activa sin cambios (9 archivos). Pendientes priorizados según brief §7.
+- Próximo TODO (sin bloqueantes): **F1 del brief** — editar `~/casa/AHORA.md` fila 2026-10-30 21:24 corrigiendo URL demo rota (`octosolucionesdigitales-png.github.io` → `octosd.github.io`). Detectado por uxui 2026-11-24.
+- Confirmación al supervisor despachada.
+
+**Pendientes que siguen requiriendo OK Daniel (sin cambio desde brief):**
+- RLS fix `hotel_users.auth_user_id` (bandeja `2026-11-12-arquitecto-rls-fix-y-preguntas-daniel.md`).
+- D5-D10 del HILO + D2/D3 del arquitecto (ver sección "DECISIONES QUE DANIEL NECESITA TOMAR" más abajo).
+- Qué hacer con `app/` untracked (B3 del brief — tiene `.git` propio).
 
 ---
 
@@ -40,7 +70,7 @@ Landing `landing.html` — bloque AR actualizado con terminología exacta:
 - UTHGRA → "categorías de convenio · legajo digital por empleado"
 - Mantenidos: NFPA/IRAM 11920 + Ley 25.326
 
-**Rebrand completo:** "Octo Soluciones Digitales" / "Octo SD" → "Octo Studio" en todos los archivos demo.
+**Rebrand completo:** "Octo Studio" / "Octo SD" → "Octo Studio" en todos los archivos demo.
 
 **Estado al cierre:**
 - Demo live: `https://octosd.github.io/hotel-bravas-demo/` ✅ (confirmado por Daniel)
