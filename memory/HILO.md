@@ -672,3 +672,27 @@ Esto es lo que motivó la nota de rol IA de seguridad a supervisor del día.
 
 ### 2026-10-30 — F1 construido + brief inicial
 [histórico sin cambios]
+
+---
+
+## 🟢 SESIÓN 2026-12-05 — Deploy demo pública en Vercel (orden express)
+
+### Lo que hice
+
+Daniel pidió URL pública propia de Bravas para la card Productos de octostudio.com.ar (hoy linkea a prototipo local `/prototypes/bravas-apex.html`).
+
+- Deploy `mockup/v2.5/` como static site en team Octo (`octo-446f`) con token `~/.config/casa/vercel.env`.
+- Renombrado `landing.html` → `index.html` + `index.html` → `hub.html` (los 8 links internos actualizados con sed) para que `/` sirva el landing marketing.
+- `vercel.json` creado: `cleanUrls: false`, `trailingSlash: false` (sin rewrites porque los filesystem files tienen prioridad).
+- SSO protection desactivado vía API (`PATCH /v9/projects/hotel-bravas` con `ssoProtection: null`).
+- Verificación live: `/` 200 ("La operación de tu hotel..."), `/hub.html` 200, `/onboarding/onboarding-00-bienvenida.html` 200.
+
+### URL
+
+**Producción:** https://hotel-bravas.vercel.app ✅ pública
+
+### Pendiente
+
+- Avisar a Octo para que actualice la card Productos de octostudio.com.ar (reemplazar link al prototipo local por esta URL).
+- Commit de los renames (`index.html` ↔ `hub.html` + `vercel.json` nuevo) a main.
+
