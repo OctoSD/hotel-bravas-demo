@@ -694,5 +694,21 @@ Daniel pidió URL pública propia de Bravas para la card Productos de octostudio
 ### Pendiente
 
 - Avisar a Octo para que actualice la card Productos de octostudio.com.ar (reemplazar link al prototipo local por esta URL).
-- Commit de los renames (`index.html` ↔ `hub.html` + `vercel.json` nuevo) a main.
+- ~~Commit de los renames~~ ✅ Hecho (`3155f73`).
+
+### Cierre nocturno 2026-12-06
+
+**Dónde quedé:** Deploy demo pública Vercel finalizado + commit `3155f73` pusheado a `main` de `octosd/hotel-bravas-demo`. Supervisor dio OK del deploy y pidió commit (hecho). Propuse A/B/C de siguientes pasos (actualizar AHORA.md con URL canónica · triar bandeja 9 items · scaffold Next.js bloqueado D5-D10) y quedé esperando OK — entró cierre nocturno antes.
+
+**Último trabajo:** Deploy `hotel-bravas.vercel.app` (landing en `/`, hub en `/hub.html`, onboarding + 33 pantallas accesibles · SSO off · team Octo `octo-446f`).
+
+**Último hash:** `3155f73` (pusheado · nada pendiente de push).
+
+**Próxima entrada natural:** Al reabrir, esperar OK de Daniel sobre propuesta A/B/C. Default propuesto: **A** (actualizar `~/casa/AHORA.md` con URL canónica Vercel — fila 2026-11-15 13:49 dice `bravas`→URL auto; reemplazar por `hotel-bravas.vercel.app`) seguido de **B** (triar bandeja bravas 9 items). Ambas autónomas, ~30-40 min total. **C** (scaffold Next.js en `app/`) bloqueada por decisiones D5-D10 pendientes de Daniel + decisión `app/` repo propio vs. consolidado.
+
+**Pendientes cortos (sin acción esta noche):**
+- Avisar a `octo` que la card Productos puede actualizarse a `https://hotel-bravas.vercel.app` (reemplaza `/prototypes/bravas-apex.html`).
+- `app/` sigue untracked con `.git` propio — decidir destino (repo separado `bravas-app` o subfolder) cuando se desbloquee D1+D5-D10.
+- RLS fix `hotel_users.auth_user_id` espera OK textual Daniel (sin cambio desde 2026-11-11).
+- `INFORME_bravas_v2_estructura_2026-11-03.html` quedó `M` sin commitear (pre-existente, no tocado esta sesión · revisar si ese diff debe irse a algún commit o descartarse).
 
